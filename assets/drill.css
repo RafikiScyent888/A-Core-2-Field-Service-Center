@@ -1,0 +1,100 @@
+/* The drill page. Rides on style.css for tokens, type and the page chrome;
+   everything here is the question card itself.
+
+   The one rule this obeys that the ticket page also obeys: no state is
+   carried by hue alone. Correct and Not yet are words before they are
+   colours, the worked mark is a tick and a word, and the instructor's
+   marked option gets a rule and a label rather than a wash of green. */
+
+.dq {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1rem 1.1rem 1.2rem;
+  margin: 0 0 1rem;
+}
+
+.dq__head {
+  display: flex; align-items: baseline; gap: .7rem; flex-wrap: wrap;
+  padding-bottom: .6rem; margin-bottom: .9rem;
+  border-bottom: 1px solid var(--border);
+}
+.dq__n {
+  font-family: var(--mono); font-size: var(--fs-xs); font-weight: 700;
+  letter-spacing: .05em; text-transform: uppercase;
+}
+.dq__kind {
+  font-family: var(--mono); font-size: var(--fs-xs);
+  letter-spacing: .05em; text-transform: uppercase;
+  border: 1px solid currentColor; border-radius: 999px; padding: .1em .55em;
+}
+.dq__done {
+  font-family: var(--mono); font-size: var(--fs-xs);
+  letter-spacing: .05em; margin-left: auto;
+}
+
+.dq__ask { margin: 0 0 .9rem; font-weight: 700; font-size: 1.02rem; line-height: 1.5; }
+
+/* The attribute lines on a name-it question. Two columns where there is
+   room, one where there is not, and the label always reads first so the
+   student can work down them ruling things out. */
+.dq__rows {
+  margin: 0 0 1rem;
+  padding: .8rem .9rem;
+  background: var(--panel-alt);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  display: grid;
+  grid-template-columns: minmax(9rem, 15rem) 1fr;
+  gap: .45rem .9rem;
+}
+.dq__rows dt {
+  font-family: var(--mono); font-size: var(--fs-xs);
+  letter-spacing: .04em; text-transform: uppercase;
+  align-self: start;
+}
+.dq__rows dd { margin: 0; font-size: var(--fs-sm); line-height: 1.55; }
+
+@media (max-width: 640px) {
+  .dq__rows { grid-template-columns: 1fr; gap: .15rem; }
+  .dq__rows dd { margin-bottom: .55rem; }
+}
+
+/* Instructor mode marks the right option. A left rule and a word, so it
+   survives greyscale and a viewer who cannot separate the accent. */
+.opt--answer { border-left: 5px double var(--text); padding-left: .55rem; }
+.opt--answer .opt__t::after {
+  content: "  \2190 the answer";
+  font-family: var(--mono); font-size: var(--fs-xs);
+  letter-spacing: .05em; text-transform: uppercase;
+}
+
+.dq .q__row { margin-top: 1rem; display: flex; gap: .5rem; flex-wrap: wrap; }
+
+/* .btn--ghost is a HEADER-BAR style: near-white text sized for the dark band
+   at the top of the page. Inside the question card, on the light panel, that
+   is 1.37:1 — invisible, and the contrast sweep found it on every drill page
+   at every width. The PIN dialog needed the same override for the same
+   reason; this is that override, for this card. */
+.dq .btn--ghost {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border);
+}
+.dq .btn--ghost:hover,
+.dq .btn--ghost:focus-visible {
+  border-color: var(--text);
+  color: var(--text);
+}
+/* A disabled control still has to be readable. Greying it out is how a
+   disabled button becomes a thing a student cannot read and therefore
+   cannot understand the state of — it is marked by its chip and its cursor,
+   not by being faded. */
+.dq .btn:disabled {
+  background: var(--panel-alt);
+  color: var(--text);
+  border-color: var(--border);
+  border-style: dashed;
+  cursor: default;
+  opacity: 1;
+}
